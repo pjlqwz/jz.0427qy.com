@@ -20,10 +20,15 @@ const jsonld = {
   publisher: { '@type': 'Organization', name: SITE.brand },
   mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE.domain}/news/industry/${entry.slug}.html` },
 };
+// 剥掉标题尾部残留的站点后缀（数据源若自带后缀，模板再追加就会出现两份）
+const stripSiteSuffix = (s) =>
+  s.replace(/(?:\s*[-|｜]\s*千羽网络(?:官方网站|官网)?(?:\s*[|｜]\s*[\u4e00-\u9fa5]{2,3})?)+(?:\s*\|[^|]*)?$/, '').trim();
+const articleTitle = stripSiteSuffix(entry.title || '');
 ---
 
+
 <Base
-  title={`${entry.title}｜千羽网络（服务锦州）`}
+  title={`${articleTitle}｜千羽网络（服务锦州）`}
   description={entry.summary}
   canonical={`${SITE.domain}/news/industry/${entry.slug}.html`}
   keywords={entry.keywords.join(',')}
